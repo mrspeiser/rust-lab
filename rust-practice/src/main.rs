@@ -21,6 +21,20 @@ impl Ingot {
     }
 }
 
+enum MatterState {
+    Solid,
+    Liquid,
+    Gas
+}
+
+fn describe(state: &MatterState) -> String {
+    match stater {
+        MatterState::Solid -> String::from("solid"),
+        MatterState::Liquid -> String::from("liquid"),
+        MatterState::Gas -> String::from("gas")
+    }
+}
+
 fn main() {
     let metals = ["iron", "gold", "silver", "platinum", "palladium"];
     let start = &metals[0..2];
