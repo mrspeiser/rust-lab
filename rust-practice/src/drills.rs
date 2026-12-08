@@ -1,0 +1,10 @@
+pub mod strings;
+pub mod vectors;
+pub mod hashmaps;
+pub mod enums;
+pub mod pattern_matching;
+pub mod option;
+pub mod result;
+pub mod iterators;
+pub mod closures;
+pub mod method_chaining;
