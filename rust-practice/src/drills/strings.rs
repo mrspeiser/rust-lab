@@ -42,6 +42,10 @@ pub fn split_words<'a>(input: &'a str, delimiter: &str) -> Vec<&'a str> {
     input.split(delimiter).filter(|word| !word.is_empty()).collect()
 }
 
+pub fn join_words(words: &[&str], separator: &str) -> String {
+    words.join(&separator).to_string()
+}
+
 
 #[cfg(test)]
 mod tests {
@@ -95,4 +99,15 @@ mod tests {
         assert_eq!(split_words(&word2, "/"), ["1","2","3","4","5"])
 
     }
+
+    #[test]
+    fn test_join_words(){
+        let joined: String = join_words(&["a","b","c"], "-");
+        assert_eq!(joined, "a-b-c");
+
+        let unjoined: Vec<&str> = vec!["123", "abc", "foo bar"];
+        let join2: String = join_words(&unjoined, " ");
+        assert_eq!(join2, "123 abc foo bar");
+    }
+
 }
