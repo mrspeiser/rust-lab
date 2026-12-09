@@ -46,6 +46,21 @@ pub fn join_words(words: &[&str], separator: &str) -> String {
     words.join(&separator).to_string()
 }
 
+pub fn reverse(input: &str) -> String {
+    input.chars().rev().collect()
+}
+
+pub fn first_char(input: &str) -> Option<char> {
+    input.chars().next()
+}
+
+pub fn parse_integer(input: &str) -> Option<i32>{
+    input.parse().ok()
+}
+
+pub fn format_label(name: &str, count: usize) -> String {
+    format!("{name}: {count} exercises")
+}
 
 #[cfg(test)]
 mod tests {
